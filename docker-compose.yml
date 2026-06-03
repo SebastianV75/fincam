@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: fincam-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fincam}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fincam}
+      POSTGRES_DB: ${POSTGRES_DB:-fincam}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:
