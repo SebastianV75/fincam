@@ -2,6 +2,8 @@ import express, { NextFunction, Request, Response } from 'express';
 import { PrismaClient } from '@prisma/client';
 
 import { AppError } from './errors/app-error';
+import { createAccountsRouter } from './routes/accounts.routes';
+import { createCategoriesRouter } from './routes/categories.routes';
 import { createTransactionsRouter } from './routes/transactions.routes';
 
 export function createApp(prisma: PrismaClient) {
@@ -22,6 +24,8 @@ export function createApp(prisma: PrismaClient) {
     });
   });
 
+  app.use('/accounts', createAccountsRouter(prisma));
+  app.use('/categories', createCategoriesRouter(prisma));
   app.use('/transactions', createTransactionsRouter(prisma));
 
   app.use((error: Error, _req: Request, res: Response, _next: NextFunction) => {
