@@ -14,3 +14,15 @@ export class ValidationError extends AppError {
     super(message, 400, details);
   }
 }
+
+export class ConflictError extends AppError {
+  constructor(message: string, details?: unknown) {
+    super(message, 409, details);
+  }
+}
+
+export class NotFoundError extends AppError {
+  constructor(message: string, details?: unknown) {
+    super(message, 404, details);
+  }
+}
