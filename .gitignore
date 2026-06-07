@@ -1,9 +1,9 @@
 node_modules/
 dist/
 .atl/
+.pi/
 .env
 .env.*
 !.env.example
 coverage/
 *.log
-prisma/migrations/
